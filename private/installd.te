@@ -231,6 +231,12 @@ is_flag_enabled(RELEASE_UNLOCKED_STORAGE_API, `
 # `virtualizationservice_data_file` in terminal app anymore..
 allow installd virtualizationservice_data_file:file unlink;
 
+# PredatorOS Backup & Restore: stream app data through pipes from PredatorWings / system_server
+# and archive/restore /data/media/<user>/Android/{data,obb}/<pkg>.
+allow installd { priv_app_all system_server }:fifo_file { getattr read write };
+allow installd system_server:fd use;
+allow installd media_rw_data_file:file create_file_perms;
+
 ###
 ### Neverallow rules
 ###
